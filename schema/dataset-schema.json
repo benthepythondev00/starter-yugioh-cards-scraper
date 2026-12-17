@@ -1,0 +1,102 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Result results",
+      "transformation": {
+        "fields": [
+          "card_id",
+          "name",
+          "card_type",
+          "frame_type",
+          "description",
+          "attack",
+          "defense",
+          "level",
+          "race",
+          "attribute",
+          "archetype",
+          "image_url",
+          "cardmarket_price",
+          "tcgplayer_price",
+          "ebay_price",
+          "source",
+          "scraped_at"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "card_id": {
+            "label": "Card Id",
+            "format": "text"
+          },
+          "name": {
+            "label": "Name",
+            "format": "text"
+          },
+          "card_type": {
+            "label": "Card Type",
+            "format": "text"
+          },
+          "frame_type": {
+            "label": "Frame Type",
+            "format": "text"
+          },
+          "description": {
+            "label": "Description",
+            "format": "text"
+          },
+          "attack": {
+            "label": "Attack",
+            "format": "text"
+          },
+          "defense": {
+            "label": "Defense",
+            "format": "text"
+          },
+          "level": {
+            "label": "Level",
+            "format": "text"
+          },
+          "race": {
+            "label": "Race",
+            "format": "text"
+          },
+          "attribute": {
+            "label": "Attribute",
+            "format": "text"
+          },
+          "archetype": {
+            "label": "Archetype",
+            "format": "text"
+          },
+          "image_url": {
+            "label": "Image Url",
+            "format": "link"
+          },
+          "cardmarket_price": {
+            "label": "Cardmarket Price",
+            "format": "number"
+          },
+          "tcgplayer_price": {
+            "label": "Tcgplayer Price",
+            "format": "number"
+          },
+          "ebay_price": {
+            "label": "Ebay Price",
+            "format": "number"
+          },
+          "source": {
+            "label": "Source",
+            "format": "text"
+          },
+          "scraped_at": {
+            "label": "Scraped At",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

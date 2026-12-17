@@ -1,0 +1,53 @@
+{
+  "actor": {
+    "id": "6GVCmIIlKMAkNThOc",
+    "fullName": "benthepythondev/yugioh-cards-scraper",
+    "title": "Yu-Gi-Oh Cards Scraper - Stats, Sets and Prices",
+    "url": "https://apify.com/benthepythondev/yugioh-cards-scraper"
+  },
+  "pricing": {
+    "apify-actor-start": {
+      "FREE": 5e-05,
+      "BRONZE": 4.5e-05,
+      "SILVER": 4.25e-05,
+      "GOLD": 4e-05,
+      "PLATINUM": 3.75e-05,
+      "DIAMOND": 3.5e-05
+    },
+    "apify-default-dataset-item": {
+      "FREE": 0.0015,
+      "BRONZE": 0.00135,
+      "SILVER": 0.001275,
+      "GOLD": 0.0012,
+      "PLATINUM": 0.001125,
+      "DIAMOND": 0.00105
+    }
+  },
+  "storeOffer": "from $1.20 / 1,000 results",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 300,
+    "memoryMbytes": 512
+  },
+  "latestBuild": {
+    "buildId": "hzeY92SOYkhuCQDFf",
+    "buildNumber": "1.0.1",
+    "finishedAt": "2026-07-16T15:15:38.306Z",
+    "status": "SUCCEEDED"
+  },
+  "sampleRun": {
+    "runId": "PS8IejmK7aN1EfZJt",
+    "datasetId": "IjUMUSh1l0CORbWgA",
+    "input": {
+      "query": "dragon",
+      "maxResults": 3
+    },
+    "startedAt": "2026-12-17T06:52:38.238Z",
+    "finishedAt": "2026-12-17T06:52:41.158Z",
+    "status": "SUCCEEDED",
+    "buildId": "hzeY92SOYkhuCQDFf",
+    "buildNumber": "1.0.1",
+    "rows": 3
+  },
+  "verifiedAt": "2026-12-17"
+}

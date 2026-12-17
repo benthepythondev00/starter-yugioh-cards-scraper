@@ -1,0 +1,53 @@
+# Yu-Gi-Oh Cards Scraper Starter
+
+> Zero-dependency Python and Node.js CLI starter for the Yu-Gi-Oh Cards Scraper Apify Actor. Searches YGOPRODeck card names and exports card text, stats, images and marketplace prices as structured JSON with card_id, name, card_type, frame_type, description, attack, defense, level, race, attribute, archetype, image_url, cardmarket_price, tcgplayer_price, ebay_price, source, scraped_at plus derived card_category, is_extra_deck, attack_defense_total, numeric price values, eBay vs TCGplayer spread and run totals. Live sample run returned 3 rows for dragon on 2026-12-17.
+
+## Quick facts
+
+- Product: https://apify.com/benthepythondev/yugioh-cards-scraper
+- Endpoint: POST https://api.apify.com/v2/acts/benthepythondev~yugioh-cards-scraper/run-sync-get-dataset-items
+- Auth: Authorization: Bearer $APIFY_TOKEN (free token at https://console.apify.com/settings/integrations)
+- Price on Free plan: $0.00005 Actor Start per GB of memory (minimum one event) plus $0.0015 per result ($1.50 per 1,000 results); Bronze $0.00135; Silver $0.001275; Gold $0.0012 ($1.20 per 1,000 from the Store page); Platinum $0.001125; Diamond $0.00105
+- Inputs: query string (card name substring sent to YGOPRODeck fname, default and prefill dragon) and maxResults integer 1 to 1000 (default and prefill 3)
+- Source: GET https://db.ygoprodeck.com/api/v7/cardinfo.php?fname=<query> over HTTPS with a custom User-Agent; no YGOPRODeck login, API key, JavaScript execution or proxy required
+- Behavior: one GET per run, retries transient errors up to 4 attempts with linear backoff, maps card_prices[0], slices matches to maxResults; HTTP 400 for no match fails the run
+- Output: card_id, name, card_type, frame_type, description, attack, defense, level, race, attribute, archetype, image_url, cardmarket_price, tcgplayer_price, ebay_price, source, scraped_at
+- Derived fields: card_category, is_extra_deck, attack_defense_total, cardmarket_price_value, tcgplayer_price_value, ebay_price_value, ebay_vs_tcgplayer_usd, ebay_vs_tcgplayer_pct, has_price_data, records_returned, monster_count, spell_count, trap_count, extra_deck_count, archetype_count, cards_with_price_data, unique_card_count, average_tcgplayer_price, cheapest_tcgplayer_card, cheapest_tcgplayer_price, most_expensive_tcgplayer_card, most_expensive_tcgplayer_price, highest_attack_card, highest_attack, latest_scraped_at
+- Last verified: 2026-12-17 against live actor 6GVCmIIlKMAkNThOc, build 1.0.1, live run PS8IejmK7aN1EfZJt
+
+## Files
+
+- python/yugioh_cards_cli.py: Python 3.9+ CLI, zero dependencies
+- node/yugioh_cards_cli.mjs: Node.js 18+ CLI, zero dependencies
+- examples/sample-input.json: sample input for the default dragon search
+- examples/sample-output.json: three real rows from live run PS8IejmK7aN1EfZJt on 2026-12-17
+- skills/yugioh-cards-scraper-starter/SKILL.md: Agent Skill for coding assistants
+- schema/: input, dataset, output and actor snapshot JSON
+- docs/starter-research.md: live pricing, adjacent Yu-Gi-Oh listings, upstream behavior, customer voice and verification notes
+- tests/test_starter.py: offline unit tests
+
+## Example input
+
+{"query":"dragon","maxResults":3}
+
+## Output fields
+
+card_id, name, card_type, frame_type, description, attack, defense, level, race, attribute, archetype, image_url, cardmarket_price, tcgplayer_price, ebay_price, source, scraped_at. The starter adds card_category, is_extra_deck, attack_defense_total, cardmarket_price_value, tcgplayer_price_value, ebay_price_value, ebay_vs_tcgplayer_usd, ebay_vs_tcgplayer_pct, has_price_data, records_returned, monster_count, spell_count, trap_count, extra_deck_count, archetype_count, cards_with_price_data, unique_card_count, average_tcgplayer_price, cheapest_tcgplayer_card, cheapest_tcgplayer_price, most_expensive_tcgplayer_card, most_expensive_tcgplayer_price, highest_attack_card, highest_attack and latest_scraped_at.
+
+## Example commands
+
+python3 python/yugioh_cards_cli.py --query dragon --max-results 3 --output cards.json --csv cards.csv
+node node/yugioh_cards_cli.mjs --query "Blue-Eyes" --max-results 5 --output cards.json --csv cards.csv
+python3 python/yugioh_cards_cli.py --dry-run
+
+## Cost rule
+
+The starter sends maxTotalChargeUsd equal to ceil(memory / 1024) * $0.00005 + maxResults * $0.0015 and requests memory=512. With the default input (maxResults=3) the worst-case cap is $0.00455, with maxResults=20 it is $0.03005 and with maxResults=1000 it is $1.50005. Apify charges only for rows actually saved. Use --dry-run to inspect the request before spending.
+
+## Data rights
+
+The YGOPRODeck API guide (https://ygoprodeck.com/api-guide/) says the API is free to use, asks callers to cache data locally, applies a 20 requests per 1 second rate limit with a 1 hour block and caches card information responses for 2 days. The YGOPRODeck footer states Yu-Gi-Oh! card text, images, symbols and related information are copyright 4K Media Inc, a subsidiary of Konami Digital Entertainment, Inc, and that YGOPRODeck is not produced by, endorsed by, supported by or affiliated with 4K Media or Konami. Preserve source, scraped_at and card_id with exports, re-host images instead of hotlinking them, label derived fields as starter calculations and check current YGOPRODeck terms before redistributing rows. The Actor reads the public YGOPRODeck endpoint without signing in or bypassing access controls.
+
+## Attribution
+
+Product: https://apify.com/benthepythondev/yugioh-cards-scraper. Data source: https://db.ygoprodeck.com/api/v7/cardinfo.php and https://ygoprodeck.com/api-guide/. Independent MIT-licensed starter, not an official Konami, YGOPRODeck or Apify product.
